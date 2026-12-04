@@ -1,0 +1,206 @@
+#+TITLE: Zotero Translator for Steam games
+
+A [[https://www.zotero.org/][Zotero]] translator (citation metadata scraper) for games on the [[https://store.steampowered.com/][Steam]] store. It saves the metadata needed to reference or cite a game (title, developers, publishers, release date, platforms, series and URL, along with the description and user tags) from:
+
+1. Steam pages of single games,
+2. Steam search results,
+3. Steam pages of developers and publishers.
+
+This is a rewrite of the previous (2023) version of this translator, for Zotero 7 and the current layout of the Steam store.
+
+The translator is being prepared for submission to the [[https://github.com/zotero/translators][Zotero translators repository]]. Until then it can be installed manually ([[*Installation][see below]]).
+
+Contents: [[*Installation][Installation]], [[*Usage][Usage]], [[*Saved metadata][Saved metadata]], [[*Exporting and citing][Exporting and citing]], [[*Limitations][Limitations]], [[*Citing videogames][Citing videogames]], [[*Development and testing][Development and testing]], [[*License and credits][License and credits]], [[*References][References]].
+
+* Installation
+Requirements:
+- [[https://www.zotero.org/][Zotero 7]] (free, open-source, cross-platform).
+- The [[https://www.zotero.org/download/connectors][Zotero Connector]] for your browser (Firefox, Chrome/Brave, Safari, Edge).
+
+Install:
+1. In Zotero, go to Edit > Settings (Zotero > Settings on macOS) > Advanced > Files and Folders, and click Show Data Directory.
+2. In the folder that opens, open =translators= and copy =Steam.js= into it.
+3. Restart Zotero.
+
+To update the translator (if you have already installed the previous 2023 version), replace =Steam.js= the same way and restart Zotero. If the Connector still uses the old version, open the Connector's settings > Advanced and click Update Translators.
+
+* Usage
+
+- *Game pages* (=store.steampowered.com/app/...=): the Connector detects the game as software and shows the software icon. Click it to save the game with its metadata (see [[*Saved metadata][Saved metadata]]).
+
+  [[./images/game-page-icon.png]]
+
+  [[./images/zotero-item.png]]
+
+- *Search results* and *developer/publisher pages*: the Connector shows a folder icon. Click it to pick the games to save from a list. Steam loads more games as you scroll, and only the games already loaded are listed, so scroll down first to include more of them.
+
+  [[./images/publisher-picker.png]]
+
+  [[./images/search-picker.png]]
+
+- *Finding your Steam games in Zotero*: create a saved search (Edit > Advanced Search: "Library Catalog" "is" "Steam", then Save Search). It lists every game saved with this translator.
+
+* Saved metadata
+Games are saved as Zotero's /Software/ item type (=computerProgram=).
+
+| Zotero field    | Value                                                                 | Source on the Steam page                                    |
+|-----------------+-----------------------------------------------------------------------+-------------------------------------------------------------|
+| Title           | game title, without ™, ®, ©                                           | =#appHubAppName=                                            |
+| Programmers     | developers, each as a single-field name                               | =#developers_list a=                                        |
+| Company         | publishers, comma-separated                                           | the publisher row of =.glance_ctn_responsive_left .dev_row= |
+| Date            | release date as ISO (e.g. 2020-09-03); empty for unreleased games     | =.release_date .date=                                       |
+| Series          | franchise, when Steam lists one                                       | franchise link in =#genresAndManufacturer=                  |
+| System          | platforms, comma-separated; "Windows" if none are listed              | system requirement tabs or blocks                           |
+| Abstract        | short description                                                     | =.game_description_snippet=                                 |
+| Tags            | user-defined Steam tags                                               | =a.app_tag=                                                 |
+| URL             | store URL without tracking parameters                                 | canonical link                                              |
+| Extra           | "Steam App ID: <id>", plus "Status: forthcoming" for unreleased games | page URL                                                    |
+| Library Catalog | "Steam"                                                               |                                                             |
+| Accessed        | date of saving                                                        | added by Zotero                                             |
+
+Not available on Steam, so left empty: Version, Place, Programming Language, ISBN. No web page snapshot is attached.
+
+* Exporting and citing
+Zotero keeps all the fields above, but export formats differ in what they carry:
+- *CSL JSON* (Zotero's "CSL JSON", or Better BibTeX's "Better CSL JSON") carries everything needed for citations, including platforms (as =medium=), series (as =collection-title=) and the forthcoming status of unreleased games. Recommended when platforms or series matter.
+- *BibLaTeX/BibTeX* (e.g. [[https://retorque.re/zotero-better-bibtex/][Better BibTeX]]'s Better BibLaTeX) has no field for platforms, so they are left out. Unreleased games are marked with =pubstate = {forthcoming}=.
+- *Zotero RDF* carries every Zotero field, but is mostly useful for moving items between Zotero libraries.
+
+** Sample references
+The sample games below were saved with the current translator into a Zotero collection, which Better BibTeX exports to this repository as CSL JSON ([[file:ludography-export.json][ludography-export.json]]) and Better BibLaTeX ([[file:ludography-export.bib][ludography-export.bib]]).
+The references were rendered from the CSL JSON with /Chicago Manual of Style 18th edition (author-date)/ ([[file:chicago-author-date.csl][chicago-author-date.csl]]), using pandoc:
+
+#+begin_src sh
+pandoc nocite.md --citeproc --bibliography=ludography-export.json --csl=chicago-author-date.csl -t plain
+#+end_src
+
+where =nocite.md= contains only a YAML header with =nocite: "@*"=. They include multiple developers, multiple publishers, multiple platforms, series (franchises) and an unreleased game:
+
+- Arsi "Hakita" Patala. 2020. /ULTRAKILL/. New Blood Interactive, released September 3. Windows. [[https://store.steampowered.com/app/1229490/ULTRAKILL/]].
+- Crystal Dynamics, Eidos-Montréal, Feral Interactive (Mac), Feral Interactive (Linux), and Nixxes. 2016. /Rise of the Tomb Raider/. Tomb Raider. Crystal Dynamics, Feral Interactive (Mac), Feral Interactive (Linux), released February 9. Windows, macOS, SteamOS + Linux. [[https://store.steampowered.com/app/391220/Rise_of_the_Tomb_Raider/]].
+- David Szymanski. 2018. /DUSK/. New Blood Interactive, released December 10. Windows, macOS, SteamOS + Linux. [[https://store.steampowered.com/app/519860/DUSK/]].
+- id Software. 2020. /DOOM Eternal/. DOOM. Bethesda Softworks, released March 20. Windows. [[https://store.steampowered.com/app/782330/DOOM_Eternal/]].
+- Mario von Rickenbach, and Michael Frei. 2015. /Plug & Play/. Playables. Etter Studio, released March 5. Windows, macOS, SteamOS + Linux. [[https://store.steampowered.com/app/353560/Plug_Play/]].
+- Neonable. Forthcoming. /Bootleg Systems/. Neonable. Windows, macOS, SteamOS + Linux. [[https://store.steampowered.com/app/466450/Bootleg_Systems/]].
+- Rockstar Games. 2019. /Red Dead Redemption 2/. Red Dead Redemption. Rockstar Games, released December 5. Windows. [[https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/]].
+- Valve. 2020. /Half-Life: Alyx/. Half-Life. Valve, released March 23. Windows. [[https://store.steampowered.com/app/546560/HalfLife_Alyx/]].
+
+** BibTeX format
+The same games in the Better BibLaTeX format ([[file:ludography-export.bib][ludography-export.bib]]):
+
+#+begin_src bibtex
+@software{arsihakitapatala2020,
+  title = {{{ULTRAKILL}}},
+  author = {{Arsi "Hakita" Patala}},
+  date = {2020-09-03},
+  url = {https://store.steampowered.com/app/1229490/ULTRAKILL/},
+  urldate = {2026-12-04},
+  organization = {New Blood Interactive},
+  keywords = {Action,Arena Shooter,Boomer Shooter,Character Action Game,Colorful,Dating Sim,Difficult,Early Access,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Old School,Retro,Robots,Score Attack,Shooter,Singleplayer,Spectacle fighter}
+}
+
+@software{crystaldynamics2016,
+  title = {Rise of the {{Tomb Raider}}},
+  author = {{Crystal Dynamics} and {Eidos-Montréal} and {Feral Interactive (Mac)} and {Feral Interactive (Linux)} and {Nixxes}},
+  date = {2016-02-09},
+  url = {https://store.steampowered.com/app/391220/Rise_of_the_Tomb_Raider/},
+  urldate = {2026-12-04},
+  organization = {Crystal Dynamics, Feral Interactive (Mac), Feral Interactive (Linux)},
+  keywords = {Action,Action-Adventure,Adventure,Atmospheric,Exploration,Female Protagonist,Great Soundtrack,Multiplayer,Open World,Parkour,Puzzle,RPG,Shooter,Singleplayer,Stealth,Story Rich,Survival,Third Person,Third-Person Shooter,VR}
+}
+
+@software{davidszymanski2018,
+  title = {{{DUSK}}},
+  author = {{David Szymanski}},
+  date = {2018-12-10},
+  url = {https://store.steampowered.com/app/519860/DUSK/},
+  urldate = {2026-12-04},
+  organization = {New Blood Interactive},
+  keywords = {1990's,Action,Arena Shooter,Atmospheric,Boomer Shooter,Classic,Dark Humor,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Horror,Level Editor,Lovecraftian,Old School,PvP,Retro,Shooter,Singleplayer}
+}
+
+@software{idsoftware2020,
+  title = {{{DOOM Eternal}}},
+  author = {{id Software}},
+  date = {2020-03-20},
+  url = {https://store.steampowered.com/app/782330/DOOM_Eternal/},
+  urldate = {2026-12-04},
+  organization = {Bethesda Softworks},
+  keywords = {Action,Adventure,Atmospheric,Boomer Shooter,Cute,Demons,Difficult,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Horror,Multiplayer,Post-apocalyptic,Sci-fi,Shooter,Singleplayer,Story Rich,Violent}
+}
+
+@software{mariovonrickenbach2015,
+  title = {Plug \& {{Play}}},
+  author = {{Mario von Rickenbach} and {Michael Frei}},
+  date = {2015-03-05},
+  url = {https://store.steampowered.com/app/353560/Plug_Play/},
+  urldate = {2026-12-04},
+  organization = {Etter Studio},
+  keywords = {2D,Action,Adventure,Atmospheric,Casual,Funny,Hand-drawn,Horror,Indie,Memes,Nudity,Point & Click,Psychological,Psychological Horror,Puzzle,Sexual Content,Short,Singleplayer,Story Rich,Surreal}
+}
+
+@software{neonable,
+  title = {Bootleg {{Systems}}},
+  author = {{Neonable}},
+  url = {https://store.steampowered.com/app/466450/Bootleg_Systems/},
+  urldate = {2026-12-04},
+  organization = {Neonable},
+  pubstate = {forthcoming},
+  keywords = {Action,Adventure}
+}
+
+@software{rockstargames2019,
+  title = {Red {{Dead Redemption}} 2},
+  author = {{Rockstar Games}},
+  date = {2019-12-05},
+  url = {https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/},
+  urldate = {2026-12-04},
+  organization = {Rockstar Games},
+  keywords = {Action,Adventure,Atmospheric,Beautiful,First-Person,FPS,Gore,Great Soundtrack,Horses,Multiplayer,Open World,Realistic,Sandbox,Sexual Content,Shooter,Singleplayer,Story Rich,Third Person,Third-Person Shooter,Western}
+}
+
+@software{valve2020,
+  title = {Half-{{Life}}: {{Alyx}}},
+  shorttitle = {Half-{{Life}}},
+  author = {{Valve}},
+  date = {2020-03-23},
+  url = {https://store.steampowered.com/app/546560/HalfLife_Alyx/},
+  urldate = {2026-12-04},
+  organization = {Valve},
+  keywords = {Action,Adventure,Aliens,Atmospheric,Beautiful,Female Protagonist,First-Person,FPS,Futuristic,Gore,Great Soundtrack,Horror,Memes,Psychological Horror,Sci-fi,Shooter,Singleplayer,Story Rich,VR,Zombies}
+}
+#+end_src
+
+* Limitations
+- *Soundtracks and films* on Steam are saved as software, as Steam does not clearly mark them as non-games. This is a minor issue: the translator is aimed at games, such items are few, and Steam does not provide the metadata needed to cite them anyway (composer, director, etc.).
+- *Hardware* (e.g. Valve Index, Steam Controller) uses the same URL pattern as games, but has no developer, so it is not detected. Hardware can still appear in lists (search results, developer/publisher pages), but is skipped if selected.
+- *Series* are saved only when Steam lists a franchise for the game. For other games, add the series manually in Zotero if needed.
+- *Lists* only offer the games already loaded on the page; scroll down first to include more.
+- *Age-gated games* can only be saved after passing Steam's age check in the browser.
+- *Price links* such as "Free To Play" on developer/publisher pages are skipped as game titles only when Steam is displayed in English.
+
+* Citing videogames
+The matter of referencing videogames in literature is neither trivial nor standardized ([[*References][Gualeni et al. 2019]]). Some publications list games in separate "/Ludography/" sections, following conventions that differ from standard citations. Others include them in the standard bibliography/reference section (see for example the game studies venues [[https://gamestudies.org/2301/submission_guidelines#GSCitation][Game Studies Journal]] and [[http://www.digra.org/call-for-papers-digra-2023-international-conference/][DiGRA (2023)]]). This translator supports the latter case and should work for most applications. However, as these venues do not provide a precise citation style (as a [[https://github.com/citation-style-language/styles][CSL file]]), references may need some adaptation in the final text.
+
+Depending on the referencing instructions, additional information may be required, which can be added manually in Zotero. For example:
+- the precise version of the game played (Version field),
+- the platform on which the game was played, rather than all the platforms on which it is available (System field).
+
+* Development and testing
+The translator includes test cases (at the end of =Steam.js=) for game pages (incl. series, an unreleased game, and a title with ™), developer and publisher pages, and search results. They were run with the tools of the [[https://github.com/zotero/translators][zotero/translators]] repository:
+
+#+begin_src sh
+# in a clone of zotero/translators, with Steam.js copied into its root
+npm ci
+node .bin/run-tests.mjs Steam.js
+npm run lint -- Steam.js
+#+end_src
+
+Steam pages change over time (descriptions, tags), so expected outputs need refreshing now and then (=node .bin/create-test.mjs Steam.js --url <url> --update=). After any change to =Steam.js=, update =lastUpdated= in its header (=node .bin/update-metadata.mjs Steam.js=): Zotero and the Connector only reload a translator when that date changes.
+
+* License and credits
+- =Steam.js= by Constantinos Miltiadis, [[https://studioany.com/][studioany.com]], licensed under the [[https://www.gnu.org/licenses/agpl-3.0.html][GNU Affero General Public License v3]] (or later), like other Zotero translators.
+- =chicago-author-date.csl= is from the [[https://github.com/citation-style-language/styles][Citation Style Language styles repository]], licensed under [[https://creativecommons.org/licenses/by-sa/3.0/][CC BY-SA 3.0]]; see the file for its authors.
+
+* References
+- Gualeni, Stefano, Riccardo Fassone, and Jonas Linderoth. 2019. "How to Reference a Digital Game." In /Proceedings of DiGRA 2019: Game, Play and the Emerging Ludo-Mix/, 17. Kyoto: DiGRA. [[http://www.digra.org/digital-library/publications/how-to-reference-a-digital-game/]].
