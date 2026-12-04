@@ -86,19 +86,9 @@ where =nocite.md= contains only a YAML header with =nocite: "@*"=. They include 
 - Valve. 2020. /Half-Life: Alyx/. Half-Life. Valve, released March 23. Windows. [[https://store.steampowered.com/app/546560/HalfLife_Alyx/]].
 
 ** BibTeX format
-The same games in the Better BibLaTeX format ([[file:ludography-export.bib][ludography-export.bib]]):
+Two of the same games in the Better BibLaTeX format; [[file:ludography-export.bib][ludography-export.bib]] has all of them. The BibLaTeX export leaves out the platforms and the series (BibLaTeX has no platform field, and Better BibTeX does not export the series of software); use CSL JSON below to keep them. The unreleased game is marked with =pubstate= "forthcoming":
 
 #+begin_src bibtex
-@software{arsihakitapatala2020,
-  title = {{{ULTRAKILL}}},
-  author = {{Arsi "Hakita" Patala}},
-  date = {2020-09-03},
-  url = {https://store.steampowered.com/app/1229490/ULTRAKILL/},
-  urldate = {2026-12-04},
-  organization = {New Blood Interactive},
-  keywords = {Action,Arena Shooter,Boomer Shooter,Character Action Game,Colorful,Dating Sim,Difficult,Early Access,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Old School,Retro,Robots,Score Attack,Shooter,Singleplayer,Spectacle fighter}
-}
-
 @software{crystaldynamics2016,
   title = {Rise of the {{Tomb Raider}}},
   author = {{Crystal Dynamics} and {Eidos-Montréal} and {Feral Interactive (Mac)} and {Feral Interactive (Linux)} and {Nixxes}},
@@ -107,36 +97,6 @@ The same games in the Better BibLaTeX format ([[file:ludography-export.bib][ludo
   urldate = {2026-12-04},
   organization = {Crystal Dynamics, Feral Interactive (Mac), Feral Interactive (Linux)},
   keywords = {Action,Action-Adventure,Adventure,Atmospheric,Exploration,Female Protagonist,Great Soundtrack,Multiplayer,Open World,Parkour,Puzzle,RPG,Shooter,Singleplayer,Stealth,Story Rich,Survival,Third Person,Third-Person Shooter,VR}
-}
-
-@software{davidszymanski2018,
-  title = {{{DUSK}}},
-  author = {{David Szymanski}},
-  date = {2018-12-10},
-  url = {https://store.steampowered.com/app/519860/DUSK/},
-  urldate = {2026-12-04},
-  organization = {New Blood Interactive},
-  keywords = {1990's,Action,Arena Shooter,Atmospheric,Boomer Shooter,Classic,Dark Humor,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Horror,Level Editor,Lovecraftian,Old School,PvP,Retro,Shooter,Singleplayer}
-}
-
-@software{idsoftware2020,
-  title = {{{DOOM Eternal}}},
-  author = {{id Software}},
-  date = {2020-03-20},
-  url = {https://store.steampowered.com/app/782330/DOOM_Eternal/},
-  urldate = {2026-12-04},
-  organization = {Bethesda Softworks},
-  keywords = {Action,Adventure,Atmospheric,Boomer Shooter,Cute,Demons,Difficult,Fast-Paced,First-Person,FPS,Gore,Great Soundtrack,Horror,Multiplayer,Post-apocalyptic,Sci-fi,Shooter,Singleplayer,Story Rich,Violent}
-}
-
-@software{mariovonrickenbach2015,
-  title = {Plug \& {{Play}}},
-  author = {{Mario von Rickenbach} and {Michael Frei}},
-  date = {2015-03-05},
-  url = {https://store.steampowered.com/app/353560/Plug_Play/},
-  urldate = {2026-12-04},
-  organization = {Etter Studio},
-  keywords = {2D,Action,Adventure,Atmospheric,Casual,Funny,Hand-drawn,Horror,Indie,Memes,Nudity,Point & Click,Psychological,Psychological Horror,Puzzle,Sexual Content,Short,Singleplayer,Story Rich,Surreal}
 }
 
 @software{neonable,
@@ -148,27 +108,57 @@ The same games in the Better BibLaTeX format ([[file:ludography-export.bib][ludo
   pubstate = {forthcoming},
   keywords = {Action,Adventure}
 }
+#+end_src
 
-@software{rockstargames2019,
-  title = {Red {{Dead Redemption}} 2},
-  author = {{Rockstar Games}},
-  date = {2019-12-05},
-  url = {https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/},
-  urldate = {2026-12-04},
-  organization = {Rockstar Games},
-  keywords = {Action,Adventure,Atmospheric,Beautiful,First-Person,FPS,Gore,Great Soundtrack,Horses,Multiplayer,Open World,Realistic,Sandbox,Sexual Content,Shooter,Singleplayer,Story Rich,Third Person,Third-Person Shooter,Western}
-}
+** CSL JSON format
+The same two games in CSL JSON; [[file:ludography-export.json][ludography-export.json]] has all of them. Unlike the BibLaTeX export, CSL JSON preserves all the fields used in citations, including the series (=collection-title=) and platforms (=medium=). The Steam App ID is in =note=, and unreleased games have =status= "forthcoming" and no =issued= date:
 
-@software{valve2020,
-  title = {Half-{{Life}}: {{Alyx}}},
-  shorttitle = {Half-{{Life}}},
-  author = {{Valve}},
-  date = {2020-03-23},
-  url = {https://store.steampowered.com/app/546560/HalfLife_Alyx/},
-  urldate = {2026-12-04},
-  organization = {Valve},
-  keywords = {Action,Adventure,Aliens,Atmospheric,Beautiful,Female Protagonist,First-Person,FPS,Futuristic,Gore,Great Soundtrack,Horror,Memes,Psychological Horror,Sci-fi,Shooter,Singleplayer,Story Rich,VR,Zombies}
-}
+#+begin_src json
+[
+  {
+    "id": "crystaldynamics2016",
+    "accessed": {
+      "date-parts": [["2026", 12, 4]]
+    },
+    "author": [
+      { "literal": "Crystal Dynamics" },
+      { "literal": "Eidos-Montréal" },
+      { "literal": "Feral Interactive (Mac)" },
+      { "literal": "Feral Interactive (Linux)" },
+      { "literal": "Nixxes" }
+    ],
+    "citation-key": "crystaldynamics2016",
+    "collection-title": "Tomb Raider",
+    "issued": {
+      "date-parts": [["2016", 2, 9]]
+    },
+    "medium": "Windows, macOS, SteamOS + Linux",
+    "note": "Steam App ID: 391220",
+    "publisher": "Crystal Dynamics, Feral Interactive (Mac), Feral Interactive (Linux)",
+    "source": "Steam",
+    "title": "Rise of the Tomb Raider",
+    "type": "software",
+    "URL": "https://store.steampowered.com/app/391220/Rise_of_the_Tomb_Raider/"
+  },
+  {
+    "id": "neonable",
+    "accessed": {
+      "date-parts": [["2026", 12, 4]]
+    },
+    "author": [
+      { "literal": "Neonable" }
+    ],
+    "citation-key": "neonable",
+    "medium": "Windows, macOS, SteamOS + Linux",
+    "note": "Steam App ID: 466450",
+    "publisher": "Neonable",
+    "source": "Steam",
+    "status": "forthcoming",
+    "title": "Bootleg Systems",
+    "type": "software",
+    "URL": "https://store.steampowered.com/app/466450/Bootleg_Systems/"
+  }
+]
 #+end_src
 
 * Limitations
