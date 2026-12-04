@@ -18,9 +18,10 @@ Requirements:
 - The [[https://www.zotero.org/download/connectors][Zotero Connector]] for your browser (Firefox, Chrome/Brave, Safari, Edge).
 
 Install:
-1. In Zotero, go to Edit > Settings (Zotero > Settings on macOS) > Advanced > Files and Folders, and click Show Data Directory.
-2. In the folder that opens, open =translators= and copy =Steam.js= into it.
-3. Restart Zotero.
+1. Download =Steam.js= from the [[https://github.com/cmiltiadis/Steam-Zotero-translator/releases/latest][latest release]].
+2. In Zotero, go to Edit > Settings (Zotero > Settings on macOS) > Advanced > Files and Folders, and click Show Data Directory.
+3. In the folder that opens, open =translators= and copy =Steam.js= into it.
+4. Restart Zotero.
 
 To update the translator (if you have already installed the previous 2023 version), replace =Steam.js= the same way and restart Zotero. If the Connector still uses the old version, open the Connector's settings > Advanced and click Update Translators.
 
